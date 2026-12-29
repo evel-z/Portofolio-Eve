@@ -65,6 +65,54 @@ const caseStudiesData: ProjectData[] = [
   },
 ];
 
+const posterWorksData: ProjectData[] = [
+  {
+    id: "poster-rvstore",
+    num: "04",
+    title: "RV Store Digital Produk",
+    desc: "Poster promosi layanan produk digital seperti landing page, e-commerce, hingga web app.",
+    fullDesc:
+      "Desain poster promosi untuk RV Store dengan gaya visual modern bernuansa gelap ungu dan elemen grid futuristik. Menampilkan daftar produk digital unggulan mulai dari Landing Page, Digital Wedding Invitation, Company Profile, E-Commerce, Information System, Custom Web App, hingga Website Care.",
+    tags: ["Poster Design", "Branding", "Social Media"],
+    image: "/poster-rvstore.jpg",
+    client: "RV Store",
+    year: "2026",
+    role: "Creative Designer",
+    metrics: "Promotional Campaign",
+    isPoster: true,
+  },
+  {
+    id: "poster-finance-tracker",
+    num: "05",
+    title: "Finance Tracker Template",
+    desc: "Poster promosi template pencatatan keuangan dengan highlight promo & fitur unggulan.",
+    fullDesc:
+      "Desain poster promosi bernuansa pastel pink yang clean dan eye-catching untuk produk Finance Tracker Template. Menampilkan mockup laptop, layanan utama (Toko Mandiri POS, Wedding Planner, Tabungan Couple, Keuangan Pribadi), daftar fitur unggulan, serta call-to-action promo diskon 34% dan QR code.",
+    tags: ["Poster Design", "Product Promo", "Creative"],
+    image: "/poster-finance-tracker.jpg",
+    client: "RV Store",
+    year: "2026",
+    role: "Creative Designer",
+    metrics: "34% Discount Campaign",
+    isPoster: true,
+  },
+  {
+    id: "poster-kantong-penyelamat",
+    num: "06",
+    title: "Kantong Kecil Penyelamat",
+    desc: "Poster edukasi kampanye Bela Negara bertema kesiagaan P3K sehari-hari.",
+    fullDesc:
+      "Desain poster kampanye edukatif berjudul \"Kantong Kecil Penyelamat\" dalam rangka tugas Bela Negara. Memadukan palet warna pastel hijau dan merah muda dengan tipografi editorial yang ramah serta ilustrasi kotak P3K untuk mengajak audiens membiasakan kesiagaan kecil.",
+    tags: ["Poster Design", "Campaign", "Editorial"],
+    image: "/poster-kantong-penyelamat.jpg",
+    client: "Bela Negara • UPN Jatim",
+    year: "2025",
+    role: "Creative Designer",
+    metrics: "Educational Campaign",
+    isPoster: true,
+  },
+];
+
 const skillsData = [
   { name: "UI / UX Design", pct: 95 },
   { name: "Interaction Design", pct: 90 },
@@ -105,6 +153,13 @@ export default function NovaGlassPortfolio() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
   const [copiedText, setCopiedText] = useState<string | null>(null);
+  const [activeGallery, setActiveGallery] = useState<0 | 1>(0);
+
+  const displayedProjects = activeGallery === 0 ? caseStudiesData : posterWorksData;
+
+  const toggleGallery = () => {
+    setActiveGallery((prev) => (prev === 0 ? 1 : 0));
+  };
 
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard?.writeText(text);
@@ -171,7 +226,7 @@ export default function NovaGlassPortfolio() {
               </div>
 
               <h2 className="hero-role-title">
-                UI/UX Designer
+                UI/UX Designer &amp; Creative Designer
               </h2>
 
               <p className="hero-bio">
@@ -206,7 +261,7 @@ export default function NovaGlassPortfolio() {
               <div className="hero-portrait-frame">
                 <Image
                   src="/EVELYN.JPG"
-                  alt="Evelyn - UI/UX Designer"
+                  alt="Evelyn - UI/UX Designer & Creative Designer"
                   fill
                   priority
                   className="hero-portrait-img"
@@ -251,8 +306,8 @@ export default function NovaGlassPortfolio() {
         <section className="glass-panel stats-ribbon" id="about" aria-label="About & Key Metrics">
           <div className="stat-item">
             <span className="stat-icon">🪪</span>
-            <div className="stat-value">5+</div>
-            <div className="stat-label">Years of<br />Experience</div>
+            <div className="stat-value">1+</div>
+            <div className="stat-label">Year of<br />Experience</div>
           </div>
 
           <div className="stat-item">
@@ -265,12 +320,6 @@ export default function NovaGlassPortfolio() {
             <span className="stat-icon">👥</span>
             <div className="stat-value">25+</div>
             <div className="stat-label">Happy<br />Clients</div>
-          </div>
-
-          <div className="stat-item">
-            <span className="stat-icon">🏆</span>
-            <div className="stat-value">18</div>
-            <div className="stat-label">Awards<br />Received</div>
           </div>
 
           <div className="stats-divider" />
@@ -294,31 +343,66 @@ export default function NovaGlassPortfolio() {
           <div className="case-studies-header">
             <div className="pill-section-badge">
               <span className="pill-star">✦</span>
-              <span>Featured Case Studies</span>
+              <span>
+                {activeGallery === 0 ? "Featured Case Studies" : "Promotional Posters"}
+              </span>
             </div>
-            <button
-              className="carousel-nav-btn"
-              onClick={scrollToCaseStudies}
-              aria-label="Browse Next Case Study"
-            >
-              ❯
-            </button>
+            <div className="carousel-controls">
+              <div className="carousel-dots" role="tablist" aria-label="Pilih kategori karya">
+                <button
+                  type="button"
+                  className={`carousel-dot ${activeGallery === 0 ? "active" : ""}`}
+                  onClick={() => setActiveGallery(0)}
+                  aria-label="Case Studies"
+                  aria-selected={activeGallery === 0}
+                  role="tab"
+                  title="UI/UX Case Studies"
+                />
+                <button
+                  type="button"
+                  className={`carousel-dot ${activeGallery === 1 ? "active" : ""}`}
+                  onClick={() => setActiveGallery(1)}
+                  aria-label="Promotional Posters"
+                  aria-selected={activeGallery === 1}
+                  role="tab"
+                  title="Poster Promosi"
+                />
+              </div>
+              <button
+                type="button"
+                className="carousel-nav-btn carousel-nav-prev"
+                onClick={toggleGallery}
+                aria-label="Previous Gallery"
+                title={activeGallery === 0 ? "Lihat Poster Promosi" : "Kembali ke Case Studies"}
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                className="carousel-nav-btn"
+                onClick={toggleGallery}
+                aria-label="Next Gallery"
+                title={activeGallery === 0 ? "Lihat Poster Promosi" : "Kembali ke Case Studies"}
+              >
+                ❯
+              </button>
+            </div>
           </div>
 
           <div className="case-studies-grid">
-            {caseStudiesData.map((project) => (
+            {displayedProjects.map((project) => (
               <article
                 key={project.id}
                 className="glass-panel glass-interactive case-card"
                 onClick={() => setSelectedProject(project)}
               >
-                <div className="case-preview-frame">
+                <div className={`case-preview-frame ${project.isPoster ? "is-poster" : ""}`}>
                   <span className="case-num-pill">{project.num}</span>
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="case-preview-img"
+                    className={`case-preview-img ${project.isPoster ? "is-poster" : ""}`}
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>

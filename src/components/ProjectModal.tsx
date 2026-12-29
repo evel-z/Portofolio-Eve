@@ -14,6 +14,7 @@ export interface ProjectData {
   year: string;
   role: string;
   metrics: string;
+  isPoster?: boolean;
 }
 
 interface ProjectModalProps {
@@ -33,15 +34,28 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div className="pill-section-badge" style={{ marginBottom: "1rem" }}>
           <span className="pill-star">✦</span>
-          <span>Case Study {project.num}</span>
+          <span>{project.isPoster ? "Promotional Poster" : "Case Study"} {project.num}</span>
         </div>
 
-        <div style={{ position: "relative", width: "100%", height: "260px", borderRadius: "18px", overflow: "hidden", marginBottom: "1.25rem", background: "#f8fafc" }}>
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            height: project.isPoster ? "380px" : "260px",
+            borderRadius: "18px",
+            overflow: "hidden",
+            marginBottom: "1.25rem",
+            background: project.isPoster ? "rgba(241, 245, 249, 0.85)" : "#f8fafc",
+          }}
+        >
           <Image
             src={project.image}
             alt={project.title}
             fill
-            style={{ objectFit: "cover", objectPosition: "top center" }}
+            style={{
+              objectFit: project.isPoster ? "contain" : "cover",
+              objectPosition: project.isPoster ? "center" : "top center",
+            }}
           />
         </div>
 
@@ -89,7 +103,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div style={{ display: "flex", gap: "0.75rem" }}>
           <button className="btn-cyan-gradient" style={{ flex: 1, justifyContent: "center" }} onClick={onClose}>
-            Explore Prototype Live ↗
+            {project.isPoster ? "Selesai Melihat ✓" : "Explore Prototype Live ↗"}
           </button>
           <button className="btn-glass-pill" onClick={onClose}>
             Close
