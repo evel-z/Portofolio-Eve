@@ -245,8 +245,8 @@ export default function NovaGlassPortfolio() {
                   <span>↓</span>
                 </button>
                 <a
-                  href="/EVELYN.JPG"
-                  download="Evelyn_Portfolio_Photo.jpg"
+                  href="/CV_Evelynda_Nurita_Arvizetty.pdf"
+                  download="CV_Evelynda_Nurita_Arvizetty.pdf"
                   className="btn-glass-pill"
                   id="hero-download-cv-btn"
                 >
